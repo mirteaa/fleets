@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fleet Creator — Canvas Fleets for X (Twitter)</title>
-<meta name="description" content="Fleet Creator is a Tampermonkey userscript that adds a canvas-based Fleet editor to X (Twitter): stickers, AMA, weather & location, DM links, text controls and an hourly auto-cleanup. Free to install.">
+<title>Fleet Creator — Canvas Fleets for Twitter</title>
+<meta name="description" content="Fleet Creator is a Tampermonkey userscript that adds a canvas-based Fleet editor to Twitter: stickers, AMA, weather & location, DM links, text controls and an hourly auto-cleanup. Free to install.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fleet Creator for X (Twitter)">
-<meta property="og:description" content="Add a canvas Fleet editor to X: rotatable stickers, AMA, weather & location stickers, DM reply links, text controls, and hourly auto-cleanup.">
+<meta property="og:title" content="Fleet Creator for Twitter">
+<meta property="og:description" content="Add a canvas Fleet editor to Twitter: rotatable stickers, AMA, weather & location stickers, DM reply links, text controls, and hourly auto-cleanup.">
 <meta property="og:url" content="https://mirteaa.github.io/fleets/">
 <meta property="og:image" content="https://raw.githubusercontent.com/mirteaa/fleets/main/assets/lebassis_logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Fleet Creator for X (Twitter)">
-<meta name="twitter:description" content="Canvas Fleet editor for X: stickers, AMA, weather & location, DM links, text controls, auto-cleanup.">
+<meta name="twitter:title" content="Fleet Creator for Twitter">
+<meta name="twitter:description" content="Canvas Fleet editor for Twitter: stickers, AMA, weather & location, DM links, text controls, auto-cleanup.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/mirteaa/fleets/main/assets/lebassis_logo.png">
 <meta name="theme-color" content="#0f1419">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d9bf0'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E">
@@ -63,6 +63,7 @@
         border: 1px solid var(--border); border-radius: 999px;
         font-size: 13px; color: var(--muted);
     }
+    .credit { margin-top: 20px; font-size: 15px; color: var(--muted); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 32px; }
     .btn {
         display: inline-flex; align-items: center; gap: 8px;
@@ -115,6 +116,34 @@
     .copy-row button:hover { border-color: var(--accent); }
     .copy-row button.done { color: #17bf63; border-color: #17bf63; }
 
+    .code-lock { position: relative; }
+    .lock-overlay {
+        position: absolute; inset: 0; z-index: 5;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(15, 20, 25, 0.85); backdrop-filter: blur(4px);
+        border-radius: 12px; padding: 20px; text-align: center;
+    }
+    .lock-overlay .lock-icon { font-size: 34px; }
+    .lock-overlay h3 { font-size: 16px; margin: 10px 0 4px; }
+    .lock-overlay p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+
+    .modal-overlay {
+        position: fixed; inset: 0; z-index: 50;
+        display: none; align-items: center; justify-content: center;
+        background: rgba(0, 0, 0, 0.75); padding: 24px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: var(--radius); max-width: 420px; width: 100%;
+        padding: 32px; text-align: center;
+    }
+    .modal .icon { font-size: 42px; margin-bottom: 12px; }
+    .modal h3 { font-size: 20px; margin-bottom: 8px; }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .modal .btn { width: 100%; justify-content: center; }
+    .modal small { display: block; margin-top: 12px; color: var(--muted); font-size: 12px; }
+
     footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
     footer a { color: var(--muted); }
 </style>
@@ -134,8 +163,9 @@
 
 <section class="hero">
     <div class="wrap">
-        <h1>Fleets, but make them <span class="accent">art</span>.</h1>
-        <p class="tagline">A canvas-based Fleet editor that lives inside X's composer. Build a visual with stickers, text and weather — then post it as a fleet with a click.</p>
+        <h1>Fleets are <span class="accent">back!</span></h1>
+        <p class="tagline">A canvas-based Fleet editor that lives inside Twitter's composer. Build a visual with stickers, text and weather — then post it as a fleet with a click.</p>
+        <p class="credit">Made by <a href="https://x.com/Mirteaaa" target="_blank" rel="noopener">@mirteaaa</a> &middot; <a href="https://x.com/Mirteaaa" target="_blank" rel="noopener">x.com/Mirteaaa</a></p>
         <div><span class="version-badge">v1.45 &middot; Free &middot; Tampermonkey</span></div>
         <div class="cta-row">
             <a class="btn btn-primary" href="https://raw.githubusercontent.com/mirteaa/fleets/main/fleets-loader.user.js" id="install-btn">Add to Tampermonkey</a>
@@ -148,7 +178,7 @@
 <section id="features">
     <div class="wrap">
         <h2 class="section-title">Everything in the composer</h2>
-        <p class="section-sub">No new apps. It drops a Fleet button straight into X's posting ribbon.</p>
+        <p class="section-sub">No new apps. It drops a Fleet button straight into Twitter's posting ribbon.</p>
         <div class="grid">
             <div class="card">
                 <div class="icon">&#127912;</div>
@@ -220,7 +250,7 @@
             </div>
             <div class="step">
                 <h3>Open the composer</h3>
-                <p>A Fleet button sits in X's posting ribbon. Click it to open the canvas editor.</p>
+                <p>A Fleet button sits in Twitter's posting ribbon. Click it to open the canvas editor.</p>
             </div>
             <div class="step">
                 <h3>Design &amp; post</h3>
@@ -238,6 +268,7 @@
             <span style="color: var(--muted); font-size: 13px;">fleets-loader.user.js</span>
             <button id="copy-btn">Copy script</button>
         </div>
+        <div class="code-lock">
         <pre id="loader-code">// ==UserScript==
 // @name         Fleet Creator (cached loader)
 // @namespace    http://tampermonkey.net/
@@ -291,22 +322,45 @@
         onerror: () => run(cached)
     });
 })();</pre>
-        <p style="margin-top: 14px; font-size: 14px; color: var(--muted);">In Tampermonkey: open the dashboard, create a new script, paste this, save, and reload X. The loader keeps everyone on the latest version automatically.</p>
+        <div class="lock-overlay" id="lock-overlay">
+            <div>
+                <div class="lock-icon">&#128274;</div>
+                <h3>Support the project to get the script</h3>
+                <p>Fleet Creator is free to use. A small donation keeps it alive — and unlocks the code and the install.</p>
+                <button class="btn btn-primary" id="overlay-donate-btn">Donate via PayPal</button>
+            </div>
+        </div>
+        </div>
+        <p style="margin-top: 14px; font-size: 14px; color: var(--muted);">In Tampermonkey: open the dashboard, create a new script, paste this, save, and reload Twitter. The loader keeps everyone on the latest version automatically.</p>
     </div>
 </section>
 
 <footer>
     <div class="wrap">
-        <p>Fleet Creator &middot; a Tampermonkey userscript for X (Twitter)</p>
-        <p><a href="https://github.com/mirteaa/fleets" target="_blank" rel="noopener">Source &amp; assets on GitHub</a></p>
+        <p>Fleet Creator &middot; a Tampermonkey userscript for Twitter</p>
+        <p>Made by <a href="https://x.com/Mirteaaa" target="_blank" rel="noopener">@mirteaaa</a> &middot; <a href="https://raw.githubusercontent.com/mirteaa/fleets/main/fleets-loader.user.js">Install</a> &middot; <a href="https://github.com/mirteaa/fleets" target="_blank" rel="noopener">Source</a></p>
     </div>
 </footer>
+
+<div class="modal-overlay" id="donate-modal">
+    <div class="modal">
+        <div class="icon">&#9749;</div>
+        <h3>Buy me a coffee?</h3>
+        <p>Fleet Creator is completely free. If it's made your fleets cooler, a coffee-sized donation keeps the script alive — and unlocks the install.</p>
+        <button class="btn btn-primary" id="paypal-btn">Donate via PayPal &rarr;</button>
+        <small>Opens paypal.me/mirteaa in a new tab</small>
+    </div>
+</div>
 
 <script>
 (function () {
     var INSTALL_URL = 'https://raw.githubusercontent.com/mirteaa/fleets/main/fleets-loader.user.js';
+    var PAYPAL_URL = 'https://paypal.me/mirteaa';
     var hint = document.getElementById('hint');
     var installBtn = document.getElementById('install-btn');
+    var donateModal = document.getElementById('donate-modal');
+    var unlocked = false;
+    var pendingInstall = false;
 
     function tampermonkeyDetected() {
         try {
@@ -314,18 +368,61 @@
         } catch (e) { return false; }
     }
 
-    installBtn.addEventListener('click', function () {
+    function openInstall() {
         if (!tampermonkeyDetected()) {
             hint.className = 'hint warn';
             hint.textContent = "Tampermonkey wasn't detected. Install it first (Chrome / Firefox / Edge store), then click the button again.";
-        } else {
-            hint.className = 'hint';
-            hint.textContent = 'Opening the Tampermonkey install dialog — accept the install to finish.';
+            return;
         }
+        hint.className = 'hint';
+        hint.textContent = 'Opening the Tampermonkey install dialog — accept the install to finish.';
+        window.location.href = INSTALL_URL;
+    }
+
+    function unlock() {
+        if (unlocked) return;
+        unlocked = true;
+        donateModal.classList.remove('show');
+        var overlay = document.getElementById('lock-overlay');
+        if (overlay) overlay.style.display = 'none';
+        hint.className = 'hint';
+        hint.textContent = "Thanks for the support! The script is unlocked.";
+        if (pendingInstall) {
+            pendingInstall = false;
+            setTimeout(openInstall, 400);
+        }
+    }
+
+    installBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!unlocked) {
+            pendingInstall = true;
+            donateModal.classList.add('show');
+            return;
+        }
+        openInstall();
     });
+
+    var paypalBtn = document.getElementById('paypal-btn');
+    paypalBtn.addEventListener('click', function () {
+        window.open(PAYPAL_URL, '_blank');
+        unlock();
+    });
+
+    var overlayDonate = document.getElementById('overlay-donate-btn');
+    if (overlayDonate) {
+        overlayDonate.addEventListener('click', function () {
+            window.open(PAYPAL_URL, '_blank');
+            unlock();
+        });
+    }
 
     var copyBtn = document.getElementById('copy-btn');
     copyBtn.addEventListener('click', function () {
+        if (!unlocked) {
+            donateModal.classList.add('show');
+            return;
+        }
         var code = document.getElementById('loader-code').innerText;
         function done() {
             copyBtn.textContent = 'Copied!';
