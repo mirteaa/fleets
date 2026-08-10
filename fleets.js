@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         X.com (Twitter) Fleet Creator
 // @namespace    http://tampermonkey.net/
-// @version      1.45
+// @version      1.46
 // @description  Adds a canvas-based "Fleet" editor to the X posting ribbon with DM links, rotatable stickers, AMA, @ mention & # hashtag stickers, tweet embedding, weather & location stickers, drag-to-trash, an hourly "Remove Fleets" button that deletes #fleet tweets older than 24 hours, and bugfixes.
 // @author       Your Name
 // @match        https://x.com/*
@@ -2725,4 +2725,8 @@
 
     loadUnboundedFont();
     setInterval(() => { injectFleetButton(); checkFleetReminder(); }, 2000);
+
+    // Signal to the cached loader that the script is already installed natively,
+    // so it hides its Chrome install button.
+    try { window.__fleetCreatorInstalled = true; } catch (e) { }
 })();
